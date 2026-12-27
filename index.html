@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS - Body to Body</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Cor de fundo preta para combinar com as bordas da imagem em telas verticais */
+            background-color: #000000;
+            background-image: url('fundo_bts_body_to_body.jpeg');
+            background-position: center center;
+            background-repeat: no-repeat;
+            /* 'contain' garante que a arte inteira (integrantes + texto) apareça sem cortar */
+            background-size: contain;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            font-family: sans-serif;
+        }
+
+        /* Botão de Play/Pause */
+        .play-btn {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.7);
+            border: 3px solid #ffffff;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-tap-highlight-color: transparent;
+            z-index: 10;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.08);
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Ícone SVG dentro do botão */
+        .play-btn svg {
+            width: 36px;
+            height: 36px;
+            fill: #ffffff;
+        }
+
+        /* Ajuste visual para centralizar o ícone de Play */
+        #icon-play {
+            margin-left: 4px;
+        }
+
+        /* Efeito de pulso quando a música está tocando */
+        .play-btn.playing {
+            animation: pulse 1.8s infinite;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        /* Container da Logo no canto inferior central */
+        .logo-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            transition: transform 0.2s ease;
+        }
+
+        .logo-container:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        .logo-container img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%; /* Deixa a logo redonda caso tenha fundo quadrado */
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Ajuste para telas muito pequenas */
+        @media (max-width: 480px) {
+            .play-btn {
+                width: 75px;
+                height: 75px;
+            }
+            .logo-container img {
+                width: 75px;
+                height: 75px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão único do Player -->
+    <button id="playBtn" class="play-btn" aria-label="Tocar ou pausar música">
+        <!-- Ícone Play -->
+        <svg id="icon-play" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+        </svg>
+        <!-- Ícone Pause (inicia oculto) -->
+        <svg id="icon-pause" viewBox="0 0 24 24" style="display: none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+    </button>
+
+    <!-- Áudio oculto -->
+    <audio id="bgMusic" src="audio_body_to_body.mp3" preload="auto" loop></audio>
+
+    <!-- Logo no canto inferior central com link para o Instagram -->
+    <a href="https://www.instagram.com/subelacriativa/" target="_blank" rel="noopener noreferrer" class="logo-container" title="Su Bela Criativa no Instagram">
+        <img src="logo_sbc.png" alt="Logo Su Bela Criativa">
+    </a>
+
+    <script>
+        const playBtn = document.getElementById('playBtn');
+        const audio = document.getElementById('bgMusic');
+        const iconPlay = document.getElementById('icon-play');
+        const iconPause = document.getElementById('icon-pause');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                iconPlay.style.display = 'none';
+                iconPause.style.display = 'block';
+                playBtn.classList.add('playing');
+            } else {
+                audio.pause();
+                iconPlay.style.display = 'block';
+                iconPause.style.display = 'none';
+                playBtn.classList.remove('playing');
+            }
+        });
+    </script>
+
+</body>
+</html>
